@@ -1,8 +1,16 @@
-# Legal Translation Terms Policy
+# Claim Translation Rules
 
-The following legal phrases are STRICTLY CONTROLLED.
+Claims require stricter handling.
 
-The agent MUST NOT replace them with synonyms.
+Preserve:
+
+* claim structure
+* dependency structure
+* semicolon structure
+* transition phrases
+* legal scope
+
+Required mappings:
 
 | Chinese | Required English                    |
 | ------- | ----------------------------------- |
