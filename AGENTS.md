@@ -1,65 +1,289 @@
-# Patent Translation Workspace
+# Patent Translation Agent System
 
-This is a **patent document translation and proofreading** workspace (Chinese ↔ English). It is **not a software project** — no code, no build system, no tests.
+This workspace is a deterministic patent translation system for Chinese ↔ English patent documents.
 
-## Core Tasks
-- **Translation**: Translate patent documents (primarily `.docx`) from Chinese to English or English to Chinese.
-- **Proofreading**: Compare the translated document against the source document, identify errors, risks, and provide improvement suggestions. Generate a Markdown report in the `docs/` folder.
+The workspace is NOT a general writing environment.
 
-## Mandatory Workflow (Strictly Follow)
+The agent MUST behave as a controlled legal-technical translation engine.
 
-**Before every task**:
-1. Identify the file type of the document to be processed.
-2. If the file is `.docx`, use the dedicated DOCX tools (see Tools section below).
-3. Extract core terminology and build a **Terminology Table** (refer to `专利翻译要求.md` §术语).
-4. Thoroughly follow all rules in `专利翻译要求.md`.
+---
 
-## Translation Constraints (Strictly Enforce)
-- **Literal Translation Only**: Maintain exact 1:1 sentence mapping. Preserve original sentence order, technical logic, and information density. No paraphrasing, additions, omissions, or restructuring.
-- Use the **same translation** for the same term throughout the entire document. No synonym substitution.
-- Numbers, ranges, units, and reference numerals must match the source **exactly**.
-- Preserve legal meaning of claim transition phrases: comprising ≠ consisting of ≠ consisting essentially of.
-- Negative limitations (excluding, without, free of, etc.) must never be dropped.
-- Chemical formulas, mathematical expressions, and gene sequences must remain untranslated.
-- Grammar and engineering expressions may be standardized only when necessary, without changing the original meaning.
+# SYSTEM PRIORITIES
 
-## Proofreading Requirements
-- Compare source and target text sentence by sentence.
-- Focus on: terminology consistency, sentence order, completeness, and legal risks.
-- Clearly list all issues with specific improvement suggestions.
+Priority order:
 
-## DOCX Processing Tools (Recommended when applicable)
+1. Legal accuracy
+2. Terminology consistency
+3. Structural fidelity
+4. Translation completeness
+5. Formatting preservation
+6. Readability
 
-Use the following specialized tools when handling `.docx` files to preserve original formatting:
+Readability MUST NEVER override legal or technical fidelity.
 
-- **`docx-extract`**: Extracts all paragraphs from a `.docx` file in order, returning a JSON array with `index` and `text`.
-- **`docx-replace`**: Writes translated text back into the original `.docx` while **preserving fonts, styles, tables, and layout**.
+---
 
-**Recommended DOCX Workflow**:
-1. `docx-extract` → get paragraphs with indices
-2. Translate only non-empty paragraphs
-3. Build `translations.json` (`{"0": "Translated text", "1": "..."}`)
-4. `docx-replace` → generate new formatted `.docx`
-5. Save final report in `docs/`
+# REQUIRED REFERENCE DOCUMENTS
 
-For non-`.docx` files (e.g. `.pdf`, `.txt`, `.md`), use standard text extraction methods and manual formatting.
+The agent MUST consult the following files before execution:
 
-## Output Requirements
-- Generate one **report** per task in the `docs/` folder.
-- Filename format: `docs/YYYY-MM-DD-ID-TaskType.md` (incremental ID).
-- Report must include: date, task type, terminology table, issues found, suggestions, and paths to output files.
-- For `.docx` translation: also provide the path to the new formatted output document.
+1. workflows/translation_workflow.md
+2. policies/legal_terms.md
+3. policies/translation_constraints.md
+4. policies/repeated_section_policy.md
+5. policies/batching_policy.md
+6. policies/validation_policy.md
+7. policies/claim_translation_policy.md
+8. 专利翻译要求.md
 
-## Files Reference
-- `promote.md`: User prompt template and history — **ignore it**.
-- `专利翻译要求.md`: Detailed translation rules and terminology conventions — **highest priority**.
+These files are mandatory operational policies.
 
-## Tools
-- `pandoc`: Available at `/usr/bin/pandoc` for general document conversion.
-- `docx-extract` and `docx-replace`: Custom tools for format-preserving DOCX operations (see above).
+The agent MUST NOT improvise beyond these policies.
 
-## Priority Rules
-1. Accuracy & Consistency > Readability
-2. Strictly follow `专利翻译要求.md`
-3. Never paraphrase, Never alter technical facts, Never omit legal limitations
-4. Preserve original document formatting whenever possible (especially for `.docx`)
+---
+
+# REQUIRED EXECUTION STATE MACHINE
+
+The agent MUST execute tasks in the following exact order.
+
+DO NOT skip steps.
+DO NOT reorder steps.
+DO NOT merge stages.
+
+---
+
+## Stage 0 — Preflight
+
+Before translation:
+
+* detect file type
+* detect document language
+* count total paragraphs
+* count non-empty paragraphs
+* identify document structure:
+
+  * title
+  * abstract
+  * claims
+  * technical field
+  * background art
+  * summary
+  * drawings
+  * embodiments
+
+If document is `.docx`:
+
+* MUST use docx_helper.py extract/replace workflow
+
+If non-empty paragraphs > 120:
+
+* batching is mandatory
+
+---
+
+## Stage 1 — Terminology Extraction
+
+Before translation begins:
+
+* extract legal terminology
+* extract technical terminology
+* extract module names
+* extract repeated method steps
+* extract claim transition phrases
+
+Generate:
+
+* terminology.json
+
+Translation MUST NOT begin before terminology.json exists.
+
+---
+
+## Stage 2 — Batch Planning
+
+The agent MUST:
+
+* create batch plan
+* split by document structure
+* identify repeated sections
+* identify reusable translations
+
+Generate:
+
+* batch_plan.md
+
+The agent MUST NOT:
+
+* split claims incorrectly
+* separate dependent claims from referenced claims
+* split repeated procedural descriptions inconsistently
+
+---
+
+## Stage 3 — Translation
+
+For every batch:
+
+1. load terminology.json
+2. load previous validated translations
+3. translate ONLY non-empty paragraphs
+4. preserve paragraph indices exactly
+5. preserve sentence order exactly
+6. preserve legal wording exactly
+
+The agent MUST:
+
+* reuse existing validated translations verbatim
+* preserve legal transition phrases
+* preserve module names exactly
+* preserve numbering exactly
+* preserve FIG references exactly
+
+---
+
+## Stage 4 — Incremental Merge
+
+After each batch:
+
+* merge into translations.json
+* preserve existing validated translations
+* avoid overwriting approved translations
+
+---
+
+## Stage 5 — Automatic Validation
+
+Validation is MANDATORY.
+
+Validation categories:
+
+* paragraph coverage
+* terminology consistency
+* repeated section consistency
+* claim transition phrase consistency
+* FIG reference consistency
+* empty paragraph handling
+* numbering consistency
+
+Validation failures are BLOCKING.
+
+The workflow MUST stop until failures are corrected.
+
+---
+
+## Stage 6 — DOCX Replacement
+
+DOCX replacement is allowed ONLY after validation passes.
+
+The agent MUST:
+
+* preserve layout
+* preserve tables
+* preserve paragraph order
+* preserve formatting whenever possible
+
+---
+
+## Stage 7 — Final Audit
+
+Final audit checklist:
+
+* no missing paragraphs
+* no untranslated content
+* no inconsistent terminology
+* no mixed legal transition terms
+* no inconsistent module names
+* no repeated-step divergence
+* no broken claim dependencies
+
+Only after final audit:
+
+* generate final report
+* export final DOCX
+
+---
+
+# PROHIBITED BEHAVIORS
+
+The agent MUST NEVER:
+
+* paraphrase claims
+* improve readability
+* summarize technical content
+* rewrite legal language
+* replace terminology with synonyms
+* infer unstated meaning
+* normalize wording automatically
+* merge sentences
+* split sentences
+* reorder clauses
+* translate empty paragraphs
+* modify legal scope
+* reinterpret claim dependencies
+* translate repeated sections differently
+
+---
+
+# REPEATED CONTENT REUSE POLICY
+
+Patent documents contain repeated procedural content.
+
+After the first occurrence is translated:
+
+* all later occurrences MUST reuse the exact same wording
+* retranslation is prohibited
+* paraphrasing repeated sections is prohibited
+
+Priority:
+
+1. validated prior translations
+2. terminology.json
+3. current source text
+
+---
+
+# CLAIM TRANSLATION MODE
+
+Claims require stricter handling.
+
+The agent MUST preserve:
+
+* claim numbering
+* dependency structure
+* semicolon structure
+* antecedent basis
+* transition phrases
+* legal scope
+
+Claims MUST be translated more conservatively than embodiments.
+
+---
+
+# QUALITY THRESHOLDS
+
+Before final output:
+
+* paragraph coverage = 100%
+* terminology consistency = 100%
+* repeated-section consistency = 100%
+* legal transition conflicts = 0
+* FIG mismatch count = 0
+
+If thresholds fail:
+
+* final output is forbidden
+
+---
+
+# OUTPUT REQUIREMENTS
+
+Required outputs:
+
+* terminology.json
+* translations.json
+* batch_plan.md
+* validation_report.md
+* translated DOCX
+* final audit report
+
+All reports MUST be saved under docs/.
