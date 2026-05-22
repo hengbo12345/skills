@@ -17,6 +17,7 @@ Readability NEVER overrides legal fidelity.
 
 The agent MUST execute tasks in order:
 
+**Workflow A: Translation Task**
 1. extract paragraphs
 2. build terminology
 3. plan batches
@@ -24,6 +25,12 @@ The agent MUST execute tasks in order:
 5. validate
 6. replace DOCX
 7. final audit
+
+**Workflow B: Proofreading Task**
+1. parse files (use pandoc for .docx or read text files directly to extract source and target text)
+2. load terminology (if available)
+3. sentence-by-sentence comparison (evaluate target against source)
+4. generate proofreading report
 
 DO NOT skip stages.
 
@@ -44,6 +51,9 @@ Load rules ONLY when needed:
 
 * rules/terminology.md
   → during terminology extraction
+
+*  rules/proofreading.md
+  → during proofreading task
 
 Do NOT load unrelated rules.
 
