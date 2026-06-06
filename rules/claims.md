@@ -14,7 +14,7 @@ Required mappings:
 
 | Chinese | Required English                    |
 | ------- | ----------------------------------- |
-| 所述      | the said                            |
+| 所述      | the                            |
 | 其特征在于   | characterized in that               |
 | 包括      | comprising                          |
 | 包含      | comprising                          |
