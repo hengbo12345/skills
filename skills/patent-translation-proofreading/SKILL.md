@@ -74,6 +74,7 @@ Execute stages in order. Do not modify the target document.
    python3 <skill>/scripts/generate_proofread_report.py <orig.docx> <trans.docx> <term.json> <report.md>
    ```
 
+Save reports as `docs/YYYY-MM-DD-ID-Proofread.md` when working in a repository.
 
 ## Validation Gate
 

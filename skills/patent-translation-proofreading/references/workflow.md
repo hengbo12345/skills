@@ -40,19 +40,19 @@ DO NOT skip stages.
 
 Load rules ONLY when needed:
 
-* rules/translation.md
+* references/rules/translation.md
   → during translation
 
-* rules/claims.md
+* references/rules/claims.md
   → when translating claims
 
-* rules/validation.md
+* references/rules/validation.md
   → before validation
 
-* rules/terminology.md
+* references/rules/terminology.md
   → during terminology extraction
 
-*  rules/proofreading.md
+*  references/rules/proofreading.md
   → during proofreading task
 
 Do NOT load unrelated rules.

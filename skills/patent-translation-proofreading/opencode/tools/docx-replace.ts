@@ -9,7 +9,7 @@ export default tool({
     translationsJson: tool.schema.string().describe("translations.json 的内容（字符串）或文件路径"),
   },
   async execute(args, context) {
-    const scriptPath = path.join(context.worktree, "scripts/docx_helper.py")
+    const scriptPath = path.join(context.worktree, "skills/patent-translation-proofreading/scripts/docx_helper.py")
     const inputPath = path.resolve(context.worktree, args.inputDocx)
     const outputPath = path.resolve(context.worktree, args.outputDocx)
 

@@ -20,8 +20,8 @@ from collections import Counter
 
 ROOT = Path.cwd()
 
-RAW_PATH = ROOT / "docs" / "paragraphs_raw.json"
-OUTPUT_PATH = ROOT / "docs" / "terminology.json"
+RAW_PATH = ROOT / "runtime" / "paragraphs_raw.json"
+OUTPUT_PATH = ROOT / "runtime" / "terminology.json"
 
 LEGAL_TERMS = {
     "所述": "the said",

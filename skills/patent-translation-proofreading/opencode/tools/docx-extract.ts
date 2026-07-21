@@ -7,7 +7,7 @@ export default tool({
     inputDocx: tool.schema.string().describe("输入的 .docx 文件路径（相对于项目根目录）"),
   },
   async execute(args, context) {
-    const scriptPath = path.join(context.worktree, "scripts/docx_helper.py")
+    const scriptPath = path.join(context.worktree, "skills/patent-translation-proofreading/scripts/docx_helper.py")
     const inputPath = path.resolve(context.worktree, args.inputDocx)
 
     const result = await Bun.$`python3 ${scriptPath} extract ${inputPath}`.text()

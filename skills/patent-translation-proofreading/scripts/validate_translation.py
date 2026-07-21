@@ -22,9 +22,9 @@ from collections import defaultdict
 
 ROOT = Path.cwd()
 
-RAW_PATH = ROOT / "docs" / "paragraphs_raw.json"
-TRANS_PATH = ROOT / "docs" / "translations.json"
-TERM_PATH = ROOT / "docs" / "terminology.json"
+RAW_PATH = ROOT / "runtime" / "paragraphs_raw.json"
+TRANS_PATH = ROOT / "runtime" / "translations.json"
+TERM_PATH = ROOT / "runtime" / "terminology.json"
 REPORT_PATH = ROOT / "docs" / "validation_report.md"
 
 FAILURES = []

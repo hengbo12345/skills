@@ -7,3 +7,6 @@ runtime/
 .claude/
 .codex/
 .opencode/
+
+# Temporary working files
+scratch/
