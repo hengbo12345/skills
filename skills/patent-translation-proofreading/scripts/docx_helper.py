@@ -5,13 +5,14 @@ Usage:
     python3 docx_helper.py extract <input.docx>
     python3 docx_helper.py replace <input.docx> <output.docx> <translations.json>
 
-Extract outputs JSON to stdout: [{"index": 0, "text": "..."}, ...]
+Extract outputs JSON to stdout: [{"index": 0, "text": "...", "section": "..."}, ...]
 Replace reads translations JSON file: {"0": "translated", "1": "译文", ...}
 Errors go to stderr with non-zero exit code.
 """
 
 import sys
 import json
+import re
 import docx
 from docx.oxml.ns import qn
 
@@ -45,6 +46,33 @@ def get_paragraph_text(p_element):
             texts.append(t.text)
     return ''.join(texts)
 
+def identify_section(text, current_section, is_top_level):
+    """Robust heuristic to identify patent sections."""
+    if not is_top_level:
+        return current_section
+    
+    if len(text) > 80:
+        return current_section
+        
+    t = text.lower().strip()
+    # Remove intra-word spaces for Chinese (e.g. 权 利 要 求 书 -> 权利要求书)
+    t_nospace = re.sub(r'\s+', '', text.lower())
+    
+    # regex matches
+    if re.match(r'^[\d一二三四五六七八九十\.\s]*(claims?|we claim|what is claimed is|权利要求书?|专利要求)[:：\.\s]*$', t) or '权利要求' in t_nospace and len(t_nospace) < 20:
+        return 'CLAIMS'
+    if re.match(r'^[\d一二三四五六七八九十\.\s]*(abstract|摘要)[:：\.\s]*$', t) or '摘要' in t_nospace and len(t_nospace) < 10:
+        return 'ABSTRACT'
+    if re.match(r'^[\d一二三四五六七八九十\.\s]*(summary of the invention|summary|发明内容|发明概述)[:：\.\s]*$', t) or '发明内容' in t_nospace and len(t_nospace) < 15:
+        return 'SUMMARY'
+    if re.match(r'^[\d一二三四五六七八九十\.\s]*(background|background of the invention|背景技术|技术背景)[:：\.\s]*$', t) or '背景技术' in t_nospace and len(t_nospace) < 15:
+        return 'BACKGROUND'
+    if re.match(r'^[\d一二三四五六七八九十\.\s]*(field of the invention|technical field|技术领域|领域)[:：\.\s]*$', t) or '技术领域' in t_nospace and len(t_nospace) < 15:
+        return 'FIELD'
+    if re.match(r'^[\d一二三四五六七八九十\.\s]*(detailed description|detailed description of the invention|具体实施方式)[:：\.\s]*$', t) or '具体实施方式' in t_nospace and len(t_nospace) < 15:
+        return 'DETAILED_DESCRIPTION'
+    
+    return current_section
 
 def extract(input_path):
     """Extract all paragraph texts from a DOCX file."""
@@ -52,9 +80,18 @@ def extract(input_path):
     body = doc.element.body
 
     results = []
+    current_section = "TITLE" # Starts with title usually
+    
     for p_elem, idx in iter_paragraphs(body):
         text = get_paragraph_text(p_elem)
-        results.append({"index": idx, "text": text})
+        
+        # Check if p_elem is a direct child of body (not in a table)
+        parent_tag = p_elem.getparent().tag
+        is_top_level = parent_tag.endswith('body')
+        
+        current_section = identify_section(text, current_section, is_top_level)
+            
+        results.append({"index": idx, "text": text, "section": current_section})
 
     json.dump(results, sys.stdout, ensure_ascii=False)
     sys.stdout.write('\n')

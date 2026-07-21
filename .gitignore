@@ -1,1 +1,9 @@
 .worktrees/
+
+# Per-workspace working memory (generated at runtime)
+runtime/
+
+# Generated agent-specific install directories (created by `npx skills add`)
+.claude/
+.codex/
+.opencode/

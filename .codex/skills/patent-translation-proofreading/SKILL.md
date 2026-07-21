@@ -1,1 +1,0 @@
-../../../skills/patent-translation-proofreading/SKILL.md

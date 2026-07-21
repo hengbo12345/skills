@@ -68,7 +68,12 @@ Execute stages in order. Do not modify the target document.
 4. Compare sentence by sentence, evaluating target against source, strictly using the verified semantic slices to ensure correct structural alignment.
 5. Generate a Markdown proofreading report.
 
-Save reports as `docs/YYYY-MM-DD-ID-Proofread.md` when working in a repository.
+   To automate steps 1, 2, 4, and 5 and avoid common false positives:
+
+   ```bash
+   python3 <skill>/scripts/generate_proofread_report.py <orig.docx> <trans.docx> <term.json> <report.md>
+   ```
+
 
 ## Validation Gate
 

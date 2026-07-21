@@ -1,4 +1,0 @@
-interface:
-  display_name: "Patent Translation Proofreading"
-  short_description: "Deterministic patent translation and proofreading"
-  default_prompt: "Use $patent-translation-proofreading to translate or proofread this patent document with legal fidelity."
