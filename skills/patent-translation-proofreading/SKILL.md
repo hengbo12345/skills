@@ -52,6 +52,14 @@ python3 <skill>/scripts/docx_helper.py extract input.docx > runtime/paragraphs_r
 python3 <skill>/scripts/docx_helper.py replace input.docx output.docx runtime/translations.json
 ```
 
+For terminology extraction and translation validation (steps 3 and 6), use the bundled helpers:
+
+```bash
+python3 <skill>/scripts/build_terminology.py [--direction zh2en|en2zh]
+python3 <skill>/scripts/validate_translation.py [--direction zh2en|en2zh]
+```
+Note: These scripts automatically read and write from the `runtime/` directory.
+
 Only translate non-empty paragraphs. Preserve paragraph index keys as strings in `runtime/translations.json`.
 
 If non-empty paragraphs exceed 120, batching is mandatory. Batches must follow document structure, and claims must not be split in a way that obscures dependency or transition language.
