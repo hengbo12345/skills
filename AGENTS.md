@@ -18,19 +18,22 @@ Readability NEVER overrides legal fidelity.
 The agent MUST execute tasks in order:
 
 **Workflow A: Translation Task**
-1. extract paragraphs
-2. build terminology
-3. plan batches
-4. translate batches
-5. validate
-6. replace DOCX
-7. final audit
+1. extract paragraphs and semantic slice map
+2. verify and repair semantic slices against standard patent sections
+3. build terminology
+4. plan batches
+5. translate batches
+6. validate
+7. replace DOCX
+8. final audit
 
 **Workflow B: Proofreading Task**
-1. parse files (use pandoc for .docx or read text files directly to extract source and target text)
-2. load terminology (if available)
-3. sentence-by-sentence comparison (evaluate target against source)
-4. generate proofreading report
+1. parse files (extract source and target text and their semantic slice maps)
+2. verify and repair semantic slices against standard patent sections for both documents
+3. load terminology (if available)
+4. sentence-by-sentence comparison (strictly using verified semantic alignment)
+5. generate proofreading report
+   * **Tip**: Use `python3 scripts/generate_proofread_report.py <orig.docx> <trans.docx> <term.json> <report.md>` to automate steps 1, 2, 4, and 5 and avoid common false positives.
 
 DO NOT skip stages.
 

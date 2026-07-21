@@ -3,6 +3,7 @@
 This rule set applies ONLY to the independent Proofreading Task. The goal is to compare the source document and the translated target document, identify risks, and generate an actionable report. 
 
 #### 1. Core Process
+* **Pre-check Structural Parity**: BEFORE performing any sentence-by-sentence check, you MUST verify that the overall document structure matches (e.g. check that the total number of Claims in the source matches the target). If there is a major structural mismatch, resolve it first.
 * **Sentence-by-Sentence Comparison**: You MUST compare the source text and the target text strictly sentence by sentence.
 * **No Modification**: Do NOT modify the target document directly. Your sole output is a diagnostic report.
 
@@ -36,3 +37,10 @@ You MUST generate a Markdown report documenting your findings. The report MUST b
    * Issue Description (e.g., "Terminology inconsistency", "Missing reference numeral")
    * Recommended Correction
 4. **Summary**: A brief conclusion on the overall legal fidelity of the translation.
+
+#### 4. Common False Positives (Anti-Patterns)
+When writing scripts or performing checks, be aware of the following edge cases to avoid false positive error reports:
+* **Regex Boundaries in Chinese**: Using `\b` to find numbers fails in Chinese text because Chinese characters are treated as word characters in Python, meaning there is no boundary between a digit and a character (e.g., `1天`). Use `\d+(?:\.\d+)?` instead.
+* **Synonyms in Legal Terms**: The rule states `comprising` translates to `包括/包含`. Strict exact-match checks against a terminology dictionary (which might only map to `包括`) will falsely flag valid uses of `包含`.
+* **Substring Matching for Dependencies**: "according to the previous claim" translates to `根据前述权利要求`. A rigid check looking for the exact continuous string `根据权利要求` will fail here due to `前述` being in the middle. Use regex like `根据.*权利要求`.
+* **References Exemption**: Bibliography/Reference sections should be exempt from strict terminology and translation checks, as English titles and terms are correctly left untranslated.

@@ -36,13 +36,14 @@ Use this skill as a controlled patent translation/proofreading pipeline. Legal a
 
 Execute stages in order. Do not skip stages.
 
-1. Extract paragraphs.
-2. Build terminology.
-3. Plan batches.
-4. Translate batches.
-5. Validate.
-6. Replace DOCX.
-7. Final audit.
+1. Extract paragraphs (generates initial semantic slice map).
+2. Review and verify semantic slices. Cross-check against the standard patent structure list. Manually repair misplaced or missing slice boundaries in the JSON output before proceeding.
+3. Build terminology.
+4. Plan batches based on the validated slice map.
+5. Translate batches.
+6. Validate.
+7. Replace DOCX.
+8. Final audit.
 
 For DOCX extraction and replacement, use the bundled helper:
 
@@ -61,10 +62,11 @@ Before translating each batch, check `runtime/translation_memory.json`. Repeated
 
 Execute stages in order. Do not modify the target document.
 
-1. Parse files. Use `pandoc` for `.docx` when useful, or read text files directly.
-2. Load terminology if available.
-3. Compare sentence by sentence, evaluating target against source.
-4. Generate a Markdown proofreading report.
+1. Parse files (extract paragraphs to generate initial semantic slice map).
+2. Review and verify semantic slices for both source and target documents. Cross-check against the standard patent structure list (Title, Field, Background, Summary, Detailed Description, Claims, Abstract). Manually repair misplaced or missing slice boundaries.
+3. Load terminology if available.
+4. Compare sentence by sentence, evaluating target against source, strictly using the verified semantic slices to ensure correct structural alignment.
+5. Generate a Markdown proofreading report.
 
 Save reports as `docs/YYYY-MM-DD-ID-Proofread.md` when working in a repository.
 
