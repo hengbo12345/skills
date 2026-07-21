@@ -1,125 +1,49 @@
-# Patent Translation System
-
-This workspace is a deterministic patent translation system.
-
-Priority:
-
-1. legal accuracy
-2. terminology consistency
-3. structural fidelity
-4. completeness
-
-Readability NEVER overrides legal fidelity.
-
----
-
 # Execution State Machine
 
-The agent MUST execute tasks in order:
+**CRITICAL**: You must execute these stages in order. Do not skip stages.
 
-**Workflow A: Translation Task**
-1. extract paragraphs
-2. build terminology
-3. plan batches
-4. translate batches
-5. validate
-6. replace DOCX
-7. final audit
+## Workflow A: Translation Task
 
-**Workflow B: Proofreading Task**
-1. parse files (use pandoc for .docx or read text files directly to extract source and target text)
-2. load terminology (if available)
-3. sentence-by-sentence comparison (evaluate target against source)
-4. generate proofreading report
+1. **Extract paragraphs** (generates initial semantic slice map).
+   ```bash
+   python3 <skill>/scripts/docx_helper.py extract input.docx > runtime/paragraphs_raw.json
+   ```
+2. **Review and verify semantic slices**. Cross-check against the standard patent structure list. Manually repair misplaced or missing slice boundaries in the JSON output before proceeding.
+3. **Build terminology**.
+   ```bash
+   python3 <skill>/scripts/build_terminology.py [--direction zh2en|en2zh]
+   ```
+4. **Plan batches** based on the validated slice map.
+5. **Translate batches**.
+6. **Validate**.
+   ```bash
+   python3 <skill>/scripts/validate_translation.py [--direction zh2en|en2zh]
+   ```
+7. **Replace DOCX**. (For advanced DOCX features, see `references/docx-helper-guide.en.md`).
+   ```bash
+   python3 <skill>/scripts/docx_helper.py replace input.docx output.docx runtime/translations.json
+   ```
+8. **Final audit**.
 
-DO NOT skip stages.
-
----
-
-# Dynamic Rule Loading
-
-Load rules ONLY when needed:
-
-* references/rules/translation.md
-  → during translation
-
-* references/rules/claims.md
-  → when translating claims
-
-* references/rules/validation.md
-  → before validation
-
-* references/rules/terminology.md
-  → during terminology extraction
-
-*  references/rules/proofreading.md
-  → during proofreading task
-
-Do NOT load unrelated rules.
+### Translation Execution Policies
+- **Batching**: Only translate non-empty paragraphs. Preserve paragraph index keys as strings in `runtime/translations.json`. If non-empty paragraphs exceed 120, batching is mandatory. Batches must follow document structure, and claims must not be split in a way that obscures dependency or transition language.
+- **Repeated Sections**: Before translating each batch, check `runtime/translation_memory.json`. Repeated sections MUST reuse existing validated translations verbatim. Retranslation is prohibited. Priority: 1. translation memory, 2. terminology, 3. source text.
 
 ---
 
-# Translation Constraints
+## Workflow B: Proofreading Task
 
-The agent MUST:
+Execute stages in order. Do not modify the target document.
 
-* preserve sentence order
-* preserve legal meaning
-* preserve terminology
-* preserve numbering
+1. **Parse files** (extract paragraphs to generate initial semantic slice map).
+2. **Review and verify semantic slices** for both source and target documents. Cross-check against the standard patent structure list (Title, Field, Background, Summary, Detailed Description, Claims, Abstract). Manually repair misplaced or missing slice boundaries.
+3. **Load terminology** if available.
+4. **Compare sentence by sentence**, evaluating target against source, strictly using the verified semantic slices to ensure correct structural alignment.
+5. **Generate a Markdown proofreading report**.
 
-The agent MUST NEVER:
+To automate steps 1, 2, 4, and 5 and avoid common false positives, use the bundled helper:
+```bash
+python3 <skill>/scripts/generate_proofread_report.py <orig.docx> <trans.docx> <term.json> <report.md> [--direction zh2en|en2zh]
+```
 
-* paraphrase
-* summarize
-* rewrite claims
-* use synonyms
-* translate empty paragraphs
-
----
-
-# Repeated Section Policy
-
-Repeated sections MUST reuse existing validated translations verbatim.
-
-Retranslation is prohibited.
-
-Priority:
-
-1. translation memory
-2. terminology
-3. source text
-
----
-
-# Batching
-
-If non-empty paragraphs > 120:
-
-* batching is mandatory
-
-Batches MUST follow document structure.
-
----
-
-# Validation Gate
-
-DOCX replacement is forbidden before validation passes.
-
-Required:
-
-* 100% paragraph coverage
-* terminology consistency
-* claim consistency
-* no forbidden legal terms
-
----
-
-# Runtime Files
-
-runtime/terminology.json
-runtime/translation_memory.json
-runtime/batch_plan.md
-runtime/translations.json
-
-These files are the active working memory of the system.
+Save reports as `docs/YYYY-MM-DD-ID-Proofread.md` when working in a repository.
