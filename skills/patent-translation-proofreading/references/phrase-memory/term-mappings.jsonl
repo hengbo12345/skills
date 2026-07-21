@@ -1,0 +1,76 @@
+{"id":"term-mappings-0001","source":"本公开","target":"the present disclosure","type":"entity","context":"Use when source consistently frames invention as disclosure."}
+{"id":"term-mappings-0002","source":"本申请","target":"the present application","type":"entity","context":"Use when source uses application-oriented wording."}
+{"id":"term-mappings-0003","source":"本发明","target":"the present disclosure","type":"entity","context":"Preferred in descriptive boilerplate unless client terminology locks present invention."}
+{"id":"term-mappings-0004","source":"实施例","target":"embodiment","type":"term","context":"Pluralize as embodiments when source is plural or generic."}
+{"id":"term-mappings-0005","source":"实施方式","target":"implementation","type":"term","context":"May be embodiment when paired with patent embodiment boilerplate; keep consistent per document."}
+{"id":"term-mappings-0006","source":"示例","target":"example","type":"term","context":"Use example; do not replace with embodiment."}
+{"id":"term-mappings-0007","source":"具体实施方式","target":"specific embodiments","type":"section-term","context":"Section heading may be Detailed Description of Embodiments if used as heading."}
+{"id":"term-mappings-0008","source":"技术方案","target":"technical solution","type":"term","context":"Use in Chinese patent boilerplate."}
+{"id":"term-mappings-0009","source":"技术特征","target":"technical feature","type":"term","context":"Use plural technical features when enumerating."}
+{"id":"term-mappings-0010","source":"保护范围","target":"protection scope","type":"legal-term","context":"Often protection scope of the present application/disclosure."}
+{"id":"term-mappings-0011","source":"权利要求","target":"claim","type":"legal-term","context":"Pluralize as claims for appended claims or claim set."}
+{"id":"term-mappings-0012","source":"所附权利要求","target":"appended claims","type":"legal-term","context":"Use in protection-scope boilerplate."}
+{"id":"term-mappings-0013","source":"所属领域的普通技术人员","target":"those of ordinary skill in the art","type":"legal-term","context":"Equivalent to 本领域普通技术人员."}
+{"id":"term-mappings-0014","source":"本领域普通技术人员","target":"those of ordinary skill in the art","type":"legal-term","context":"Use consistently; may be singular one of ordinary skill when source is singular."}
+{"id":"term-mappings-0015","source":"创造性劳动","target":"creative effort","type":"legal-term","context":"Used in drawings/embodiments boilerplate."}
+{"id":"term-mappings-0016","source":"附图","target":"drawings","type":"term","context":"Use accompanying drawings when source says 相关附图/附图."}
+{"id":"term-mappings-0017","source":"一幅或多幅附图","target":"one or more accompanying drawings","type":"phrase-term","context":"Use for reference-to-drawings boilerplate."}
+{"id":"term-mappings-0018","source":"范围的限制","target":"limitations on the scope","type":"legal-phrase","context":"Avoid weakening legal scope."}
+{"id":"term-mappings-0019","source":"限制本申请","target":"limit the present application","type":"legal-phrase","context":"Used in not intended to limit boilerplate."}
+{"id":"term-mappings-0020","source":"不应当被认为","target":"should not be considered","type":"legal-phrase","context":"Do not soften to may not be regarded unless locked."}
+{"id":"term-mappings-0021","source":"不能理解为","target":"cannot be understood as","type":"legal-phrase","context":"Use for interpretive disclaimer."}
+{"id":"term-mappings-0022","source":"旨在于限制","target":"intended to limit","type":"legal-phrase","context":"Usually negative: is not intended to limit."}
+{"id":"term-mappings-0023","source":"包括","target":"comprising","type":"claim-transition","context":"Open transition; never translate as consisting of unless source requires."}
+{"id":"term-mappings-0024","source":"包含","target":"comprising","type":"claim-transition","context":"Open transition; keep consistent with 包括."}
+{"id":"term-mappings-0025","source":"含有","target":"containing","type":"term","context":"Can be synonymous with comprising/including in definition boilerplate; follow local locked term."}
+{"id":"term-mappings-0026","source":"具有","target":"having","type":"term","context":"In open-ended inclusion boilerplate, may appear with including/comprising."}
+{"id":"term-mappings-0027","source":"由……组成","target":"consisting of","type":"claim-transition","context":"Closed transition only when source expressly says it."}
+{"id":"term-mappings-0028","source":"除非另有定义","target":"unless otherwise defined","type":"phrase-term","context":"Start of terminology definition boilerplate."}
+{"id":"term-mappings-0029","source":"除非另有说明","target":"unless otherwise specified","type":"phrase-term","context":"Use for default-rule boilerplate."}
+{"id":"term-mappings-0030","source":"除非上下文清楚指出另外的方式","target":"unless the context clearly indicates otherwise","type":"phrase-term","context":"Singular/plural boilerplate."}
+{"id":"term-mappings-0031","source":"除非另有明确的规定和限定","target":"unless otherwise clearly specified and defined","type":"phrase-term","context":"Broad-meaning terminology boilerplate."}
+{"id":"term-mappings-0032","source":"应当理解","target":"it should be understood that","type":"phrase-term","context":"Use in explanatory boilerplate."}
+{"id":"term-mappings-0033","source":"需要说明的是","target":"it should be noted that","type":"phrase-term","context":"Use in note/disclaimer boilerplate."}
+{"id":"term-mappings-0034","source":"显而易见地","target":"apparently","type":"phrase-term","context":"Drawings/embodiments boilerplate."}
+{"id":"term-mappings-0035","source":"相反地","target":"on the contrary","type":"phrase-term","context":"Used after not limited to described embodiments."}
+{"id":"term-mappings-0036","source":"可选地","target":"optionally","type":"term","context":"Means optional/present-or-absent; do not translate as alternatively unless context requires."}
+{"id":"term-mappings-0037","source":"优选","target":"preferably","type":"term","context":"In definition boilerplate, may be noun preferred embodiment."}
+{"id":"term-mappings-0038","source":"进一步","target":"further","type":"term","context":"Do not imply limitation of prior solution."}
+{"id":"term-mappings-0039","source":"例如","target":"for example","type":"term","context":"Non-limiting example marker."}
+{"id":"term-mappings-0040","source":"如","target":"such as","type":"term","context":"Non-limiting example marker where used parenthetically."}
+{"id":"term-mappings-0041","source":"任意组合","target":"any combination","type":"term","context":"Use any and all combinations in and/or definitions."}
+{"id":"term-mappings-0042","source":"合适的方式","target":"suitable manner","type":"term","context":"Use for combination/implementation suitability."}
+{"id":"term-mappings-0043","source":"数值区间","target":"numerical range","type":"term","context":"May be numerical interval when source emphasizes interval."}
+{"id":"term-mappings-0044","source":"数值范围","target":"numerical range","type":"term","context":"Keep consistent with 数值区间 if both appear."}
+{"id":"term-mappings-0045","source":"端点","target":"endpoint","type":"term","context":"Numerical range boilerplate."}
+{"id":"term-mappings-0046","source":"最小值","target":"minimum value","type":"term","context":"Numerical range boilerplate."}
+{"id":"term-mappings-0047","source":"最大值","target":"maximum value","type":"term","context":"Numerical range boilerplate."}
+{"id":"term-mappings-0048","source":"子范围","target":"sub-range","type":"term","context":"Numerical range boilerplate."}
+{"id":"term-mappings-0049","source":"质量百分比","target":"mass percentage","type":"term","context":"Percentage-content boilerplate."}
+{"id":"term-mappings-0050","source":"体积百分比","target":"volume percentage","type":"term","context":"Percentage-content boilerplate."}
+{"id":"term-mappings-0051","source":"终浓度","target":"final concentration","type":"term","context":"Concentration boilerplate."}
+{"id":"term-mappings-0052","source":"室温","target":"room temperature","type":"term","context":"Preserve stated numerical range."}
+{"id":"term-mappings-0053","source":"常温","target":"normal temperature","type":"term","context":"Preserve stated numerical range."}
+{"id":"term-mappings-0054","source":"摄氏度","target":"degrees Celsius","type":"unit-term","context":"Use °C for unit symbol when source uses ℃."}
+{"id":"term-mappings-0055","source":"微克","target":"microgram","type":"unit-term","context":"Preserve symbol μg if source gives it."}
+{"id":"term-mappings-0056","source":"毫克","target":"milligram","type":"unit-term","context":"Preserve symbol mg if source gives it."}
+{"id":"term-mappings-0057","source":"克","target":"gram","type":"unit-term","context":"Preserve symbol g if source gives it."}
+{"id":"term-mappings-0058","source":"千克","target":"kilogram","type":"unit-term","context":"Preserve symbol kg if source gives it."}
+{"id":"term-mappings-0059","source":"中心","target":"center","type":"orientation-term","context":"Orientation term list."}
+{"id":"term-mappings-0060","source":"纵向","target":"longitudinal","type":"orientation-term","context":"Orientation term list."}
+{"id":"term-mappings-0061","source":"横向","target":"transverse","type":"orientation-term","context":"Orientation term list."}
+{"id":"term-mappings-0062","source":"顺时针","target":"clockwise","type":"orientation-term","context":"Orientation term list."}
+{"id":"term-mappings-0063","source":"逆时针","target":"counterclockwise","type":"orientation-term","context":"Orientation term list."}
+{"id":"term-mappings-0064","source":"轴向","target":"axial","type":"orientation-term","context":"Orientation term list."}
+{"id":"term-mappings-0065","source":"径向","target":"radial","type":"orientation-term","context":"Orientation term list."}
+{"id":"term-mappings-0066","source":"周向","target":"circumferential","type":"orientation-term","context":"Orientation term list."}
+{"id":"term-mappings-0067","source":"居间元件","target":"intervening element","type":"structural-term","context":"Element/layer relationship boilerplate."}
+{"id":"term-mappings-0068","source":"中间媒介","target":"intermediate medium","type":"structural-term","context":"Connection boilerplate."}
+{"id":"term-mappings-0069","source":"直接接触","target":"direct contact","type":"structural-term","context":"Layer/feature relationship boilerplate."}
+{"id":"term-mappings-0070","source":"间接接触","target":"indirect contact","type":"structural-term","context":"Layer/feature relationship boilerplate."}
+{"id":"term-mappings-0071","source":"可拆卸连接","target":"detachably connected","type":"structural-term","context":"Connection boilerplate."}
+{"id":"term-mappings-0072","source":"固定连接","target":"fixedly connected","type":"structural-term","context":"Connection boilerplate."}
+{"id":"term-mappings-0073","source":"成一体","target":"integrated","type":"structural-term","context":"Connection boilerplate."}
+{"id":"term-mappings-0074","source":"机械连接","target":"mechanically connected","type":"structural-term","context":"Connection boilerplate."}
+{"id":"term-mappings-0075","source":"电连接","target":"electrically connected","type":"structural-term","context":"Connection boilerplate."}
+{"id":"term-mappings-0076","source":"连通","target":"communication","type":"structural-term","context":"Internal communication between two elements."}

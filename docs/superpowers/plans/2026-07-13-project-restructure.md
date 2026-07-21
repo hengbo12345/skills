@@ -1,6 +1,6 @@
 # Patent Translation Project Restructure Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SKILL: Use grill-me to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Replace the duplicated, symlink-dependent workspace with one tested patent translation skill bundle, a mechanically enforced validation gate, and a deterministic cross-platform installer for Codex, Claude Code, and OpenCode.
 

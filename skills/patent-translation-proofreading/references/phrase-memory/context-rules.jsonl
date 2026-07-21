@@ -1,0 +1,20 @@
+{"id":"context-rules-0001","trigger":"本公开 / 本申请 / 本发明","rule":"Choose one document-level rendering and keep it locked. Prefer present disclosure for 本公开, present application for 本申请, and use client/file terminology for 本发明; do not switch among present disclosure/application/invention within the same document unless source changes entity."}
+{"id":"context-rules-0002","trigger":"全称 + 简写","rule":"Render as full name (abbreviation) in both Chinese and English contexts; abbreviation follows the full name and is enclosed in parentheses."}
+{"id":"context-rules-0003","trigger":"包括 / 包含 in claims","rule":"Use comprising for open claim transitions. Do not use consisting of unless the source expressly uses closed transition wording."}
+{"id":"context-rules-0004","trigger":"由……组成","rule":"Use consisting of only for closed transition wording; flag as legal-scope sensitive."}
+{"id":"context-rules-0005","trigger":"第一 / 第二 / 第三","rule":"Treat as labels, not order/importance, unless the source expressly assigns sequence."}
+{"id":"context-rules-0006","trigger":"多个 / 多种 / 多次","rule":"Default to at least two unless the source gives a different explicit threshold."}
+{"id":"context-rules-0007","trigger":"和/或 / 或/和 / 及/或","rule":"Use and/or unless the source provides an expanded definition; preserve all alternatives and combinations."}
+{"id":"context-rules-0008","trigger":"可选 / 可选地","rule":"Means present or absent. Do not translate as optional in a way that implies preference or alternative sequence."}
+{"id":"context-rules-0009","trigger":"优选 / 更佳 / 为宜","rule":"Describes better-effect embodiments only; do not convert to a limitation."}
+{"id":"context-rules-0010","trigger":"例如 / 如 / 示例","rule":"Preserve non-limiting example status; do not turn examples into required features."}
+{"id":"context-rules-0011","trigger":"上 / 下 / 之上 / 之下 / 下方 / 上方","rule":"Use spatial terms literally and preserve orientation-disclaimer context. Do not infer absolute orientation."}
+{"id":"context-rules-0012","trigger":"直接连接 / 直接耦合 / 居间元件","rule":"Preserve direct versus intervening structure distinction; omissions change scope."}
+{"id":"context-rules-0013","trigger":"固定 / 设置 / 安装 / 连接 / 耦合","rule":"In definition boilerplate, keep broad meaning and include direct/indirect alternatives when source states them."}
+{"id":"context-rules-0014","trigger":"数值范围 / 数值区间","rule":"Preserve endpoints, continuity, integer coverage, and subrange inclusion. Do not round or simplify."}
+{"id":"context-rules-0015","trigger":"百分比含量 / 百分比浓度","rule":"Preserve whether percentage is mass, volume, or final concentration according to material phase context."}
+{"id":"context-rules-0016","trigger":"温度 / 室温 / 常温","rule":"Preserve numeric ranges and unit symbols; if source defines room/normal temperature, keep the definition verbatim in substance."}
+{"id":"context-rules-0017","trigger":"引用文献","rule":"Preserve incorporation-by-reference scope and conflict rule; do not summarize."}
+{"id":"context-rules-0018","trigger":"方法步骤顺序","rule":"If source says no strict order restriction, preserve that non-limitation; do not imply sequential execution."}
+{"id":"context-rules-0019","trigger":"保护范围 / 所附权利要求","rule":"Use appended claims as the authority for protection scope. Do not soften shall be defined by."}
+{"id":"context-rules-0020","trigger":"创造性劳动","rule":"Use creative effort in boilerplate about drawings/embodiments; do not use inventive labor."}

@@ -19,7 +19,14 @@ Use this skill as a controlled patent translation/proofreading pipeline. Legal a
    - `references/rules/claims.md` when claims are present.
    - `references/rules/validation.md` immediately before validation.
    - `references/rules/proofreading.md` during proofreading.
-4. Use the runtime files as active working memory when present:
+4. For collected boilerplate and preferred renderings, do not load phrase-memory files directly. Search them with:
+
+   ```bash
+   python3 <skill>/scripts/search_phrase_memory.py "<source phrase>" --limit 5
+   ```
+
+   Use only returned term mappings, phrase templates, and context rules. Apply them after source verification; do not paste entire boilerplate paragraphs into context.
+5. Use the runtime files as active working memory when present:
    - `runtime/terminology.json`
    - `runtime/translation_memory.json`
    - `runtime/batch_plan.md`

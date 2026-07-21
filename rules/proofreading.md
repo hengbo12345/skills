@@ -16,6 +16,7 @@ During the comparison, you MUST evaluate the following aspects based on `专利�
 
 **B. Consistency & Accuracy**
 * **Terminology**: Check for internal consistency. The same source term MUST use the identical English translation throughout the claims, description, and abstract. NO synonym substitution is allowed.
+* **Collected Renderings**: When useful, compare recurring boilerplate and legal phrasing against candidates returned by `skills/patent-translation-proofreading/scripts/search_phrase_memory.py`.
 * **Numbers & References**: Numbers, ranges, units, and reference numerals (FIG. numbers) MUST match the source exactly without omissions.
 * **Untranslated Elements**: Verify that chemical formulas, mathematical expressions, and gene sequences remain in their original form.
 
