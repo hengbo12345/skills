@@ -2,6 +2,8 @@
 
 A deterministic **Chinese ↔ English patent translation and proofreading** skill for AI coding agents. Enforces legal accuracy, terminology consistency, structural fidelity, and DOCX format preservation throughout the full pipeline.
 
+> [中文版说明 (Chinese Version)](README.zh-CN.md)
+
 ## Install
 
 ```bash
