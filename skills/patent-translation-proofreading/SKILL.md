@@ -71,7 +71,7 @@ Execute stages in order. Do not modify the target document.
    To automate steps 1, 2, 4, and 5 and avoid common false positives:
 
    ```bash
-   python3 <skill>/scripts/generate_proofread_report.py <orig.docx> <trans.docx> <term.json> <report.md>
+   python3 <skill>/scripts/generate_proofread_report.py <orig.docx> <trans.docx> <term.json> <report.md> [--direction zh2en|en2zh]
    ```
 
 Save reports as `docs/YYYY-MM-DD-ID-Proofread.md` when working in a repository.

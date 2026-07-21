@@ -15,6 +15,7 @@ Extract:
 
 import json
 import re
+import argparse
 from pathlib import Path
 from collections import Counter
 
@@ -56,10 +57,13 @@ VERB_TERMS = {
 
 MODULE_PATTERN = r"([\u4e00-\u9fa5A-Za-z0-9]+模块)"
 SUBMODULE_PATTERN = r"([\u4e00-\u9fa5A-Za-z0-9]+子模块)"
-
 METHOD_PATTERN = r"(步骤[0-9]+)"
-
 TECH_TERM_PATTERN = r"[\u4e00-\u9fa5]{2,20}"
+
+MODULE_PATTERN_EN = r"([A-Za-z0-9\s\-]+ module)"
+SUBMODULE_PATTERN_EN = r"([A-Za-z0-9\s\-]+ submodule)"
+METHOD_PATTERN_EN = r"(?i)(step \d+)"
+TECH_TERM_PATTERN_EN = r"\b[A-Za-z]{4,20}\b"
 
 
 def load_paragraphs():
@@ -71,75 +75,93 @@ def load_paragraphs():
         return json.load(f)
 
 
-def extract_modules(text):
+def extract_modules(text, direction="zh2en"):
+    if direction == "zh2en":
+        mod_pat = MODULE_PATTERN
+        submod_pat = SUBMODULE_PATTERN
+    else:
+        mod_pat = MODULE_PATTERN_EN
+        submod_pat = SUBMODULE_PATTERN_EN
+        
     modules = re.findall(
-        MODULE_PATTERN,
+        mod_pat,
         text,
     )
 
     submodules = re.findall(
-        SUBMODULE_PATTERN,
+        submod_pat,
         text,
     )
 
     return modules + submodules
 
 
-def extract_candidate_terms(paragraphs):
+def extract_candidate_terms(paragraphs, direction="zh2en"):
     counter = Counter()
+    pat = TECH_TERM_PATTERN if direction == "zh2en" else TECH_TERM_PATTERN_EN
 
     for p in paragraphs:
         text = p["text"]
 
         words = re.findall(
-            TECH_TERM_PATTERN,
+            pat,
             text,
         )
 
         for w in words:
-            if len(w) >= 2:
+            if direction == "zh2en" and len(w) >= 2:
                 counter[w] += 1
+            elif direction == "en2zh" and len(w) >= 4:
+                counter[w.lower()] += 1
 
     return counter
 
 
-def generate_module_translation(name):
-    if name.endswith("子模块"):
-        core = name[:-3]
-        return (
-            f"{core} submodule"
-        )
+def generate_module_translation(name, direction="zh2en"):
+    if direction == "zh2en":
+        if name.endswith("子模块"):
+            core = name[:-3]
+            return f"{core} submodule"
+        if name.endswith("模块"):
+            core = name[:-2]
+            return f"{core} module"
+        return name
+    else:
+        name_lower = name.lower()
+        if name_lower.endswith(" submodule"):
+            core = name[:-10]
+            return f"{core}子模块"
+        if name_lower.endswith(" module"):
+            core = name[:-7]
+            return f"{core}模块"
+        return name
 
-    if name.endswith("模块"):
-        core = name[:-2]
-        return (
-            f"{core} module"
-        )
 
-    return name
-
-
-def build_terminology(paragraphs):
+def build_terminology(paragraphs, direction="zh2en"):
     terminology = {}
 
-    terminology.update(LEGAL_TERMS)
-    terminology.update(VERB_TERMS)
+    if direction == "zh2en":
+        terminology.update(LEGAL_TERMS)
+        terminology.update(VERB_TERMS)
+    else:
+        terminology.update({v: k for k, v in LEGAL_TERMS.items()})
+        terminology.update({v: k for k, v in VERB_TERMS.items()})
 
     module_names = set()
 
     for p in paragraphs:
         text = p["text"]
 
-        modules = extract_modules(text)
+        modules = extract_modules(text, direction)
 
         for m in modules:
             module_names.add(m)
 
     for m in sorted(module_names):
-        terminology[m] = generate_module_translation(m)
+        terminology[m] = generate_module_translation(m, direction)
 
     candidates = extract_candidate_terms(
-        paragraphs
+        paragraphs, direction
     )
 
     high_freq = {
@@ -170,10 +192,14 @@ def save_terminology(data):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Build terminology.")
+    parser.add_argument("--direction", choices=["zh2en", "en2zh"], default="zh2en", help="Translation direction")
+    args = parser.parse_args()
+    
     paragraphs = load_paragraphs()
 
     terminology = build_terminology(
-        paragraphs
+        paragraphs, args.direction
     )
 
     save_terminology(terminology)

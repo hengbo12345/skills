@@ -17,6 +17,7 @@ Deterministic validation for:
 import json
 import re
 import sys
+import argparse
 from pathlib import Path
 from collections import defaultdict
 
@@ -40,7 +41,17 @@ FORBIDDEN_TERMS = [
     "composed of",
 ]
 
+LEGAL_REQUIRED_ZH = [
+    "其特征在于",
+    "权利要求",
+]
+
+FORBIDDEN_TERMS_ZH = [
+    "组成",
+]
+
 FIG_PATTERN = r"FIG\.\s*\d+"
+FIG_PATTERN_ZH = r"图\s*\d+"
 
 
 def load_json(path):
@@ -116,12 +127,13 @@ def validate_empty_paragraphs(raw, translations):
     return bad
 
 
-def validate_legal_terms(translations):
+def validate_legal_terms(translations, direction="zh2en"):
     text = "\n".join(translations.values())
 
     results = {}
-
-    for term in LEGAL_REQUIRED:
+    
+    req_terms = LEGAL_REQUIRED if direction == "zh2en" else LEGAL_REQUIRED_ZH
+    for term in req_terms:
         count = text.lower().count(term.lower())
 
         results[term] = count
@@ -132,8 +144,9 @@ def validate_legal_terms(translations):
             )
 
     forbidden_found = []
-
-    for term in FORBIDDEN_TERMS:
+    
+    forb_terms = FORBIDDEN_TERMS if direction == "zh2en" else FORBIDDEN_TERMS_ZH
+    for term in forb_terms:
         if term.lower() in text.lower():
             forbidden_found.append(term)
 
@@ -145,10 +158,11 @@ def validate_legal_terms(translations):
     return results, forbidden_found
 
 
-def validate_fig_references(translations):
+def validate_fig_references(translations, direction="zh2en"):
     text = "\n".join(translations.values())
 
-    figs = re.findall(FIG_PATTERN, text)
+    pat = FIG_PATTERN if direction == "zh2en" else FIG_PATTERN_ZH
+    figs = re.findall(pat, text)
 
     unique_figs = sorted(set(figs))
 
@@ -161,6 +175,7 @@ def validate_fig_references(translations):
 def validate_terminology_consistency(
     translations,
     terminology,
+    direction="zh2en",
 ):
     issues = []
 
@@ -168,14 +183,19 @@ def validate_terminology_consistency(
         translations.values()
     ).lower()
 
-    for zh, en in terminology.items():
-        en_lower = en.lower()
+    for term1, term2 in terminology.items():
+        if direction == "zh2en":
+            zh, en = term1, term2
+        else:
+            en, zh = term1, term2
+            
+        target_term_lower = en.lower() if direction == "zh2en" else zh.lower()
 
-        count = all_text.count(en_lower)
+        count = all_text.count(target_term_lower)
 
         if count == 0:
             issues.append(
-                f"Term not found: {zh} -> {en}"
+                f"Term not found: {zh} <-> {en}"
             )
 
     if issues:
@@ -307,6 +327,10 @@ def generate_report(results):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Validate translation.")
+    parser.add_argument("--direction", choices=["zh2en", "en2zh"], default="zh2en", help="Translation direction")
+    args = parser.parse_args()
+    
     raw = load_json(RAW_PATH)
     translations = load_json(TRANS_PATH)
     terminology = load_json(TERM_PATH)
@@ -322,16 +346,17 @@ def main():
     )
 
     legal_terms, forbidden = validate_legal_terms(
-        translations
+        translations, args.direction
     )
 
     figs = validate_fig_references(
-        translations
+        translations, args.direction
     )
 
     term_issues = validate_terminology_consistency(
         translations,
         terminology,
+        args.direction
     )
 
     repeat_issues = validate_repeated_sections(

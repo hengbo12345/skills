@@ -93,7 +93,7 @@ Agent 将自动按照以下步骤执行流水线：
 
 ```bash
 python3 <skill>/scripts/generate_proofread_report.py \
-  original.docx translation.docx terminology.json report.md
+  original.docx translation.docx terminology.json report.md [--direction zh2en|en2zh]
 ```
 
 ### 3. 使用 DOCX 辅助工具

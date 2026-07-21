@@ -9,11 +9,12 @@ Aligns source and target DOCX files dynamically by section.
 Generates a markdown report outlining structural, legal, and terminological issues.
 
 Usage:
-    python3 generate_proofread_report.py <origin_docx> <trans_docx> <terminology_json> <output_report_md>
+    python3 generate_proofread_report.py <origin_docx> <trans_docx> <terminology_json> <output_report_md> [--direction zh2en|en2zh]
 """
 
 import sys
 import json
+import argparse
 import re
 import datetime
 from pathlib import Path
@@ -205,14 +206,19 @@ def generate_report(report_path, orig_path, trans_path, terminology, structural_
         f.write("\n".join(lines))
 
 def main():
-    if len(sys.argv) != 5:
-        print("Usage: python3 generate_proofread_report.py <origin_docx> <trans_docx> <terminology_json> <output_report_md>")
-        sys.exit(1)
-        
-    orig_path = sys.argv[1]
-    trans_path = sys.argv[2]
-    term_path = sys.argv[3]
-    report_path = sys.argv[4]
+    parser = argparse.ArgumentParser(description="Generate proofread report.")
+    parser.add_argument("origin_docx")
+    parser.add_argument("trans_docx")
+    parser.add_argument("terminology_json")
+    parser.add_argument("output_report_md")
+    parser.add_argument("--direction", choices=["zh2en", "en2zh"], default="zh2en", help="Translation direction (zh2en or en2zh)")
+    args = parser.parse_args()
+    
+    orig_path = args.origin_docx
+    trans_path = args.trans_docx
+    term_path = args.terminology_json
+    report_path = args.output_report_md
+    direction = args.direction
     
     # Load terminology
     terminology = {}
@@ -228,7 +234,7 @@ def main():
     mapping, structural_issues = align_by_section(orig_paras, trans_paras)
     
     # Check
-    content_issues = check_issues(mapping, terminology)
+    content_issues = check_issues(mapping, terminology, direction)
     
     # Report
     generate_report(report_path, orig_path, trans_path, terminology, structural_issues, content_issues)

@@ -89,7 +89,7 @@ Or use the bundled script directly:
 
 ```bash
 python3 <skill>/scripts/generate_proofread_report.py \
-  original.docx translation.docx terminology.json report.md
+  original.docx translation.docx terminology.json report.md [--direction zh2en|en2zh]
 ```
 
 ### DOCX Helper
