@@ -9,13 +9,21 @@
 使用通用 `skills` CLI 安装：
 
 ```bash
-npx skills add hengbo12345/skills --branch patent-translation
+npx skills add hengbo12345/skills#patent-translation
+
+or
+
+npx skills add https://gitee.com/hengbo12345/sayHello.git#patent_translation_agent
 ```
 
 使用 Bun:
 
 ```bash
-bunx skills add hengbo12345/skills --branch patent-translation
+bunx skills add hengbo12345/skills#patent-translation
+
+or
+
+bunx skills add https://gitee.com/hengbo12345/sayHello.git#patent_translation_agent
 ```
 
 安装器会自动识别当前活跃的 Agent（Claude Code、Codex、OpenCode），并将 Skill 放置到对应的目标目录中。

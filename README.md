@@ -7,13 +7,21 @@ A deterministic **Chinese ↔ English patent translation and proofreading** skil
 ## Install
 
 ```bash
-npx skills add hengbo12345/skills --branch patent-translation
+npx skills add hengbo12345/skills#patent-translation
+
+or
+
+npx skills add https://gitee.com/hengbo12345/sayHello.git#patent_translation_agent
 ```
 
 Or with Bun:
 
 ```bash
-bunx skills add hengbo12345/skills --branch patent-translation
+bunx skills add hengbo12345/skills#patent-translation
+
+or
+
+bunx skills add https://gitee.com/hengbo12345/sayHello.git#patent_translation_agent
 ```
 
 The installer detects your active agent (Claude Code, Codex, OpenCode) and places the skill in the correct location automatically.
